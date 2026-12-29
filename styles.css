@@ -1,65 +1,41 @@
-:root {
-  color-scheme: light;
-  --background: #f2f6f5;
-  --surface: #ffffff;
-  --primary: #087a70;
-  --primary-soft: #d9efec;
-  --text: #101817;
-  --secondary: #52605e;
-  --border: #d3dedc;
+*{box-sizing:border-box}
+:root{--ink:#143431;--teal:#08665f;--line:#cbdedb;--max:1100px}
+body{margin:0;color:var(--ink);font:17px/1.6 system-ui,-apple-system,sans-serif;background:#fcfdfc;overflow-wrap:anywhere}
+.wrap,.bar{width:min(var(--max),90%);margin:auto}
+.bar,nav{display:flex;align-items:center;gap:14px 26px;flex-wrap:wrap}
+.bar{justify-content:space-between;padding:18px 0}
+a{color:var(--teal);font-weight:600;text-underline-offset:4px}
+a:hover{color:#112623}
+a:focus-visible{outline:3px solid #d67045;outline-offset:5px}
+.brand{font-size:23px;font-weight:800;text-decoration:none}
+h1,h2,p{margin:0 0 16px}
+h1,h2{line-height:1.13}
+h2{font-size:23px}
+.hero{background:#087a70;position:relative;isolation:isolate;color:white;overflow:hidden}
+.hero .wrap{padding:76px 0}
+.hero img{height:100%;width:44%;object-fit:contain;position:absolute;z-index:-1;right:max(3%,calc(50% - 560px));top:0;max-width:490px}
+.hero h1{font-size:76px;margin-bottom:20px}
+.hero p{font-size:21px;max-width:min(54%,535px);line-height:1.5;margin:0}
+.hero .label{font-size:16px;color:#edffb3;font-weight:650;margin-bottom:10px}
+.features,.info{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;padding:48px 0;border-bottom:1px solid var(--line)}
+.features h2:before{display:block;content:"";width:38px;border-top:4px solid #ed9179;margin-bottom:18px}
+.features div:nth-child(2) h2:before{border-color:#65a688}
+.features div:last-child h2:before{border-color:#dbb637}
+.features p,.info p:last-child{margin:0}
+.info div{grid-column:span 2}
+footer.wrap{padding:24px 0 40px;color:#496461;font-size:15px}
+.policy{max-width:760px;padding:40px 0 50px}
+.policy h1{font-size:39px}
+.policy h2{margin-top:36px}
+.policy p{margin-bottom:20px}
+.policy .draft{color:#743421}
+@media(max-width:850px){.hero h1{font-size:55px}.hero p{font-size:18px}.hero .wrap{padding:48px 0}}
+@media(max-width:670px){
+ .hero .wrap{padding:28px 0 210px}.hero h1{font-size:45px}
+ .hero p{max-width:100%}.hero img{top:auto;bottom:0;right:0;width:100%;max-width:none;height:210px}
+ .features,.info{grid-template-columns:1fr;padding:30px 0;gap:22px}
+ .info div{grid-column:auto}.info h2{margin:0}
+ .bar,nav{gap:10px 16px;font-size:15px}.brand{font-size:20px}
+ .policy h1{font-size:30px}.policy{padding-top:20px}
 }
-
-* { box-sizing: border-box; }
-
-html { scroll-behavior: smooth; }
-
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  font-size: 17px;
-  line-height: 1.65;
-}
-
-a { color: var(--primary); }
-a:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
-
-.shell { width: min(calc(100% - 32px), 800px); margin: 0 auto; }
-
-header { padding: 28px 0 18px; }
-
-.topbar { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
-.brand { font-size: 20px; font-weight: 750; letter-spacing: .01em; }
-.language { display: flex; gap: 8px; }
-.language a {
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 10px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 650;
-}
-.language a[aria-current="page"] { background: var(--primary); border-color: var(--primary); color: white; }
-
-main { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: clamp(24px, 5vw, 48px); }
-h1 { margin: 0 0 8px; font-size: clamp(34px, 7vw, 52px); line-height: 1.12; letter-spacing: 0; }
-h2 { margin: 40px 0 10px; font-size: 24px; line-height: 1.25; letter-spacing: 0; }
-h3 { margin: 24px 0 8px; font-size: 19px; letter-spacing: 0; }
-p, ul { margin: 0 0 16px; }
-ul { padding-left: 24px; }
-.meta { color: var(--secondary); margin-bottom: 28px; overflow-wrap: anywhere; }
-.notice { background: var(--primary-soft); border-left: 4px solid var(--primary); padding: 14px 16px; }
-.notice { overflow-wrap: anywhere; }
-.contact { overflow-wrap: anywhere; }
-footer { color: var(--secondary); font-size: 14px; padding: 24px 0 40px; text-align: center; }
-
-@media (max-width: 480px) {
-  body { font-size: 16px; }
-  .shell { width: min(calc(100% - 20px), 800px); }
-  header { padding-top: 18px; }
-  main { padding: 22px 18px; }
-  .topbar { align-items: flex-start; flex-wrap: wrap; }
-}
-
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print{.bar,footer,.hero img{display:none}.policy{padding:0}h2{break-after:avoid}}
